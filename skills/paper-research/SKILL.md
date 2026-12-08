@@ -1,6 +1,8 @@
 ---
 name: paper-research
 description: Find, verify, screen, and save academic papers. Discovers candidates with arXiv, OpenAlex, and PMC, verifies DOI and bibliographic metadata against Crossref and doi-mcp so that no hallucinated citation survives, ranks the candidates, and saves a confirmed paper with its PDF to Zotero, going through Kyoto University's EZproxy when the paper is paywalled. Use when the user asks to search for papers, run a literature review, check whether a citation or DOI is real, find an open-access or PMC PDF, or save, download, or import a paper into Zotero (論文検索, 文献調査, 先行研究, DOI 確認, Zotero に保存).
+license: MIT
+compatibility: "Needs Python 3 and network access. Discovery and verification use the arxiv-mcp, openalex-mcp, crossref-mcp and doi-mcp MCP servers (see docs/SETUP_FOR_AGENT.md in the repository). Saving needs Zotero Desktop, the playwright-extension MCP with a logged-in browser, and a Kyoto University EZproxy account."
 ---
 
 # Paper Research
