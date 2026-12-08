@@ -75,13 +75,13 @@ python3 scripts/resolve_oa_pdf.py --doi 10.1038/s41586-021-03819-2 --email <mail
 → {"is_oa": true, "pdf_url": "https://www.nature.com/articles/s41586-021-03819-2.pdf", ...}
 
 python3 scripts/save_to_zotero.py --article-url … --pdf-url … --doi …
-→ {"status":"success","parent_key":"USJVDFXE","attachment_key":"NF2N95S6","pdf_source":"url"}
+→ {"status":"success","parent_key":"<item-key>","attachment_key":"<attachment-key>","pdf_source":"url"}
 ```
 
 Zotero 側で実体を確認:
 
 ```
-~/Zotero/storage/NF2N95S6/Highly accurate protein structure prediction with AlphaFold.pdf  3.7M
+~/Zotero/storage/<attachment-key>/Highly accurate protein structure prediction with AlphaFold.pdf  3.7M
 ```
 
 Connector の 2 段保存（`saveItems` → `saveAttachment`）が設計どおり動いている。
@@ -109,7 +109,7 @@ https://www-science-org.kyoto-u.idm.oclc.org/doi/10.1126/science.1132195
   ↓ 認証済みブラウザ内で fetch
 /doi/pdf/... → 200 application/pdf 238,304 bytes
   ↓ save_to_zotero.py --pdf-file
-~/Zotero/storage/I8MNQLK6/...pdf  238k
+~/Zotero/storage/<attachment-key>/...pdf  238k
 ```
 
 **ログイン状態の作り方。** 京大 SSO のサイト（課題提出システムなど）に一度ログイン
