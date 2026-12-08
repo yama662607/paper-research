@@ -25,6 +25,9 @@ codex plugin add paper-research@paper-research
 # Antigravity plugin
 agy plugin install https://github.com/yama662607/paper-research
 
+# Grok plugin (--trust confirms that you trust this plugin)
+grok plugin install https://github.com/yama662607/paper-research --trust
+
 # agent-config-manager (acm)
 acm skill install https://github.com/yama662607/paper-research/tree/main/skills/paper-research
 ```
