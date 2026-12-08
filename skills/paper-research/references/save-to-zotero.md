@@ -1,9 +1,4 @@
----
-name: paper-download-kyoto-u
-description: Download scientific papers and save them directly to Zotero using Kyoto-U EZproxy. Triggers when the user asks to save, download, or import a paper/literature to Zotero using Kyoto University credentials.
----
-
-# Kyoto-U Zotero Paper Downloader (Playwright MCP Version)
+# Save to Zotero (Kyoto-U EZproxy)
 
 確定した1件の論文を、Open Access を優先しつつ、必要なら Kyoto-U EZproxy の**認証済みブラウザ**経由で PDF を取得し、Zotero Connector HTTP API でローカル Zotero に保存する。
 
@@ -32,7 +27,10 @@ description: Download scientific papers and save them directly to Zotero using K
 ## Workflow（1件ごと）
 
 ### Step 0: OA を先に解決（EZproxy を使わずに済むなら最速・最確実）
-DOI がある場合、まず OA PDF を探す:
+次の順に PDF の URL を探し、見つかった時点で **Step 3A** へ進む。
+1. arXiv 論文は `https://arxiv.org/pdf/<id>` を使う（arXiv の DOI は Unpaywall に載っていない）。
+2. 生物医学の論文は `scripts/pmc_oa.py` を試す（exit 0 なら `pdf_url` がそのまま使える）。
+3. それ以外は Unpaywall で OA PDF を探す:
 ```bash
 python3 <skill-root>/scripts/resolve_oa_pdf.py --doi "${doi}" --email "${UNPAYWALL_EMAIL}"
 ```
@@ -61,6 +59,7 @@ async () => {
 }
 ```
 - `status` が 200 かつ `contentType` に `pdf` を含むこと（HTML が返ったら paywall 突破失敗 → Step 4 の [保留]）。
+- PDF の URL は出版社ごとに形が違う。例: Science は `/doi/pdf/<doi>` が本体で、`/doi/epdf/<doi>` は HTML のビューアを返す。
 - 返った `b64` を一時ファイルへ:
 ```bash
 python3 -c 'import base64,sys; open(sys.argv[1],"wb").write(base64.b64decode(sys.argv[2]))' \

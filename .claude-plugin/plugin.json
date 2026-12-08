@@ -1,0 +1,14 @@
+{
+  "name": "paper-research",
+  "version": "1.0.0",
+  "description": "論文の探索・DOI 検証・選別と、京大 EZproxy 経由での Zotero 保存を一つにまとめたスキル",
+  "skills": "./skills/",
+  "author": {
+    "name": "yama662607",
+    "url": "https://github.com/yama662607"
+  },
+  "homepage": "https://github.com/yama662607/paper-research",
+  "repository": "https://github.com/yama662607/paper-research",
+  "license": "MIT",
+  "keywords": ["research", "papers", "doi", "zotero", "literature-review", "kyoto-u"]
+}

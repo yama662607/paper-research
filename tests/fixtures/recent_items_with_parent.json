@@ -1,0 +1,15 @@
+[
+  {
+    "key": "parent123",
+    "data": {
+      "itemType": "journalArticle",
+      "title": "Sample Research Paper",
+      "DOI": "10.5555/sample"
+    },
+    "links": {
+      "attachment": {
+        "href": "http://127.0.0.1:23119/items/att123/file"
+      }
+    }
+  }
+]

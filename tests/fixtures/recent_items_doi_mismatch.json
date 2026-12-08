@@ -1,0 +1,11 @@
+[
+  {
+    "key": "parent999",
+    "data": {
+      "itemType": "journalArticle",
+      "title": "Sample Research Paper",
+      "DOI": "10.5555/other"
+    },
+    "links": {}
+  }
+]

@@ -1,16 +1,12 @@
 # MANUAL_STEPS — 人が手でやる作業（ターミナルで完結しないもの）
 
-エージェントに任せられない、**ブラウザ操作・GUI ログイン・鍵の取得**だけをまとめました。所要 10〜15 分。
+エージェントに任せられない、**ブラウザ操作と GUI ログイン**だけをまとめました。所要 10〜15 分。
 
 ---
 
-## 1. Semantic Scholar API key（推奨・rate limit 緩和）
-1. https://www.semanticscholar.org/product/api → "Get an API Key" から申請（無料）。
-2. 届いた key を環境変数に設定（**貼るところまでで OK。設定はエージェントに頼めます**）:
-   ```bash
-   export SEMANTIC_SCHOLAR_API_KEY="＜あなたのkey＞"   # ~/.zshrc 等に追記
-   ```
-> 無くても動くが、複数人・多数クエリだと 429 が出やすい。研究室配布なら取得推奨。
+## 1. OpenAlex 用メール（任意）
+- 取得作業は不要。`OPENALEX_MAILTO` に京大メールを入れると、OpenAlex の polite pool（優先枠）に入る。設定はエージェントに頼めます（`SETUP_FOR_AGENT.md` の手順3）。
+- より多く検索する場合だけ、https://openalex.org/settings/api で無料の API キーを取り、`OPENALEX_API_KEY` に設定する。
 
 ## 2. Unpaywall 用メール（key ではなく連絡先）
 - 京大メールをそのまま使う。エージェントの `resolve_oa_pdf.py --email` か、`export UNPAYWALL_EMAIL="you@kyoto-u.ac.jp"` を設定。取得作業は不要。

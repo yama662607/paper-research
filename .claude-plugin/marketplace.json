@@ -1,0 +1,19 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "paper-research",
+  "description": "paper-research のマーケットプレイス",
+  "owner": {
+    "name": "yama662607"
+  },
+  "plugins": [
+    {
+      "name": "paper-research",
+      "description": "論文の探索・DOI 検証・選別と、京大 EZproxy 経由での Zotero 保存を一つにまとめたスキル",
+      "source": "./",
+      "category": "productivity",
+      "homepage": "https://github.com/yama662607/paper-research",
+      "repository": "https://github.com/yama662607/paper-research",
+      "license": "MIT"
+    }
+  ]
+}

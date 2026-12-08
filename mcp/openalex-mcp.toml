@@ -1,0 +1,20 @@
+name = "openalex-mcp"
+command = "npx"
+args = ["-y", "@cyanheads/openalex-mcp-server"]
+transport = "stdio"
+description = "OpenAlex の works / authors / sources / institutions / topics を検索・集計する MCP。研究テーマ探索と引用ネットワーク把握に使う。"
+tags = ["academic", "openalex", "papers", "citation-network", "research-landscape"]
+category = "academic"
+badge = "community"
+author = "cyanheads"
+repository = "https://github.com/cyanheads/openalex-mcp-server"
+last_updated = "2026-12-08"
+icon = "network"
+
+[[optional_env]]
+name = "OPENALEX_MAILTO"
+description = "OpenAlex の polite pool に入るための連絡先メールアドレス（任意）。"
+
+[[optional_env]]
+name = "OPENALEX_API_KEY"
+description = "OpenAlex アカウントの無料 API キー（任意）。レート制限が緩和される。"

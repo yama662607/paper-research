@@ -1,0 +1,12 @@
+{
+  "sessionID": "session-1700000000-abc123",
+  "uri": "https://example.org/paper",
+  "items": [
+    {
+      "id": "item-1700000000-def456",
+      "itemType": "journalArticle",
+      "title": "Sample Research Paper",
+      "DOI": "10.5555/sample"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "skill_name": "paper-download-kyoto-u",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "Download the Springer paper using Kyoto-U credentials: https://link.springer.com/article/10.1007/s12562-026-01987-6",
+      "expected_output": "Paper is successfully registered and PDF is saved into Zotero Library",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "Download the arXiv paper directly via PDF URL: https://arxiv.org/abs/2103.00020",
+      "expected_output": "Paper is successfully registered and PDF is saved into Zotero Library",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "Download the IEEE paper and handle DOI metadata: https://ieeexplore.ieee.org/document/9766783",
+      "expected_output": "Paper is successfully registered and PDF is saved into Zotero Library",
+      "files": []
+    },
+    {
+      "id": 4,
+      "prompt": "Download a long-title paper page from PLOS and save to Zotero: https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0000000",
+      "expected_output": "Paper is successfully registered and PDF is saved into Zotero Library",
+      "files": []
+    },
+    {
+      "id": 5,
+      "prompt": "Handle a paper without extractable DOI metadata: https://www.jstage.jst.go.jp/article/jjg/1/1/1_1/_pdf/-char/ja",
+      "expected_output": "Paper is successfully registered and PDF is saved into Zotero Library",
+      "files": []
+    },
+    {
+      "id": 6,
+      "prompt": "Fail fast when PDF URL is missing from paper page: https://example.com/nonexistent-pdf-page",
+      "expected_output": "Paper save should fail because PDF URL is missing and no PDF can be downloaded",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "Fail fast when connector endpoint is unreachable: https://link.springer.com/article/10.1007/s12562-026-01987-6",
+      "expected_output": "Paper save should fail because Zotero Connector is unavailable",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "Fail when verification cannot match saved item (title/DOI mismatch): https://link.springer.com/article/10.1007/s12562-026-01987-6",
+      "expected_output": "Paper save should fail in verification because the saved item cannot be matched",
+      "files": []
+    }
+  ]
+}
