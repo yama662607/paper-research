@@ -1,0 +1,31 @@
+{
+  "name": "paper-research",
+  "version": "1.0.1",
+  "description": "Find, verify, screen, and save academic papers. Verifies DOIs against Crossref and doi-mcp, and saves confirmed papers with PDFs to Zotero through Kyoto University's EZproxy.",
+  "author": {
+    "name": "yama662607",
+    "url": "https://github.com/yama662607"
+  },
+  "homepage": "https://github.com/yama662607/paper-research",
+  "repository": "https://github.com/yama662607/paper-research",
+  "license": "MIT",
+  "keywords": [
+    "research",
+    "papers",
+    "doi",
+    "zotero",
+    "literature-review"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Paper Research",
+    "shortDescription": "Find, verify, and save academic papers to Zotero",
+    "developerName": "yama662607",
+    "category": "Productivity",
+    "defaultPrompt": [
+      "Find recent papers on efficient attention and verify their DOIs",
+      "Save this DOI to Zotero"
+    ],
+    "websiteURL": "https://github.com/yama662607/paper-research"
+  }
+}

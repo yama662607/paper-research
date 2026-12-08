@@ -1,8 +1,8 @@
 # paper-research
 
-コーディングエージェント（Claude Code / Codex / Antigravity）に、論文の**探索 → 検証 → 選別 → 保存**を任せるためのスキルです。実在しない DOI や誤った書誌を DOI の照合で取り除き、確かめた論文だけを PDF 付きで Zotero に保存します。有料の論文は、京都大学の EZproxy にログインしたブラウザ経由で取得します。
+[English](README.en.md)
 
-An agent skill for finding, verifying, screening, and saving academic papers. It checks every DOI against Crossref and doi-mcp before citing or saving, and stores confirmed papers with their PDFs in Zotero, going through Kyoto University's EZproxy for paywalled papers.
+コーディングエージェント（Claude Code / Codex / Antigravity / Grok）に、論文の**探索 → 検証 → 選別 → 保存**を任せるためのスキルです。実在しない DOI や誤った書誌を DOI の照合で取り除き、確かめた論文だけを PDF 付きで Zotero に保存します。有料の論文は、京都大学の EZproxy にログインしたブラウザ経由で取得します。
 
 ## インストール
 
@@ -20,6 +20,13 @@ npx skills add yama662607/paper-research -g -a claude-code -a codex -a antigravi
 ```
 
 ```bash
+# Codex のプラグインとして
+codex plugin marketplace add https://github.com/yama662607/paper-research
+codex plugin add paper-research@paper-research
+
+# Antigravity のプラグインとして
+agy plugin install https://github.com/yama662607/paper-research
+
 # agent-config-manager (acm) を使っている場合
 acm skill install https://github.com/yama662607/paper-research/tree/main/skills/paper-research
 ```

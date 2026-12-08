@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.1 — 2026-12-08
+
+- Codex（`.codex-plugin/`、`.agents/plugins/marketplace.json`）と Antigravity（`.antigravity-plugin/`）のプラグイン定義を追加した。Grok は `.claude-plugin/` をそのまま読む。
+- `SKILL.md` に Agent Skills 仕様の `license` と `compatibility` を追加した。
+- 英語の README（`README.en.md`）を追加した。
+
 ## 1.0.0 — 2026-12-08
 
 `agent-tools` の論文調査バンドル（4スキル）を、一つのスキル `paper-research` にまとめて独立させた。
