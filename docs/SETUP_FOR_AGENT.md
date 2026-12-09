@@ -10,20 +10,20 @@
 
 ## 0. 前提ツール
 
-必要: `python3`, `git`, `node`（npx）, `uv`（uvx）。
+必要: `python3`, `git`。探索と検証は、スキルに同梱した `scripts/paper_lookup.py`（標準ライブラリだけ）で動くので、MCP の登録も `node` や `uv` も要りません。`node`（npx）が要るのは、保存の手順で使う Playwright の MCP を動かすときだけです。
 
 ```bash
-for c in python3 git node npx uv uvx; do command -v "$c" >/dev/null && echo "OK: $c" || echo "MISSING: $c"; done
+for c in python3 git; do command -v "$c" >/dev/null && echo "OK: $c" || echo "MISSING: $c"; done
 ```
 
 不足していれば、環境に合わせて入れる（macOS の例）:
 
 ```bash
-mise use -g node@lts uv@latest      # mise を使っている場合
-brew install node uv git            # Homebrew の場合
+brew install python git             # Homebrew の場合
+mise use -g python@latest           # mise を使っている場合
 ```
 
-node や uv がどうしても入らない場合だけ、手を止めてユーザーに相談する。
+python3 がどうしても入らない場合だけ、手を止めてユーザーに相談する。
 
 ---
 
@@ -58,97 +58,32 @@ mkdir -p "$HOME/.gemini/config/skills" && ln -sfn "$S" "$HOME/.gemini/config/ski
 
 ---
 
-## 2. doi-mcp をローカルでビルドする
+## 2. OpenAlex の API キーを用意する（推奨）
 
-`doi-mcp` は npm に公開されていません。`npx github:` で起動すると初回の取得が遅く、MCP の起動がタイムアウトします。一度ビルドして、決まったパスから起動します。
+キーがなくても動きますが、キーなしの利用者は、同じ IP アドレスの全員で1日 $0.10 の予算を分け合います（検索1回は $0.001）。使い切ると、リクエストが失敗します。無料のキーを取ると、自分専用の予算になります。
 
-```bash
-DEST="$HOME/.paper-tools/doi-mcp"
-mkdir -p "$HOME/.paper-tools"
-if [ -d "$DEST/.git" ]; then git -C "$DEST" pull --ff-only; else git clone --depth 1 https://github.com/tfscharff/doi-mcp "$DEST"; fi
-cd "$DEST" && npm install --no-audit --no-fund && npm run build
-test -f "$DEST/dist/index.js" && echo "doi-mcp built: $DEST/dist/index.js"
-printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2024-11-05","capabilities":{},"clientInfo":{"name":"smoke","version":"1"}}}' \
-  | node "$DEST/dist/index.js" | head -c 200; echo
-```
+1. <https://openalex.org/settings/api> で無料のキーを発行する（メールアドレスの確認が要る。**キーの発行はユーザー本人が行う**）。
+2. 環境変数 `OPENALEX_API_KEY` に入れる。ローカル専用のシークレットを置く場所（例: `~/.config/mise/config.local.toml` の `[env]`）に書き、手順書やリポジトリには書かない。
+3. 連絡先のメールを `OPENALEX_MAILTO`（または `PAPER_RESEARCH_EMAIL`）に入れると、礼儀正しいリクエスト用の枠で処理される（任意）。
+
+スクリプトはキーを環境変数から読み、出力にもエラー文にも出しません。
 
 ---
 
-## 3. MCP を登録する（使っているエージェントの節だけ）
+## 3. 疎通確認（必須）
 
-| name | command | args | 環境変数（任意） |
-|---|---|---|---|
-| `arxiv-mcp` | `uvx` | `arxiv-mcp-server` | |
-| `openalex-mcp` | `npx` | `-y @cyanheads/openalex-mcp-server` | `OPENALEX_MAILTO`（連絡先メール） |
-| `crossref-mcp` | `npx` | `-y @botanicastudios/crossref-mcp` | |
-| `doi-mcp` | `node` | `$HOME/.paper-tools/doi-mcp/dist/index.js` | |
-
-Semantic Scholar の MCP は登録しない。公開されているサーバーは stdout にバナーを書くため、どのクライアントからも接続できない（2026-08-11 確認）。同じ役割は `openalex-mcp` が担う。
-
-### 3-A. Claude Code
+スクリプトを1回ずつ呼び、応答を確かめる（Zotero は不要）。`<skill-root>` は手順1で入れた `paper-research` のディレクトリ:
 
 ```bash
-claude mcp add arxiv-mcp -s user -- uvx arxiv-mcp-server
-claude mcp add openalex-mcp -s user -e OPENALEX_MAILTO="<京大メール>" -- npx -y @cyanheads/openalex-mcp-server
-claude mcp add crossref-mcp -s user -- npx -y @botanicastudios/crossref-mcp
-claude mcp add doi-mcp -s user -- node "$HOME/.paper-tools/doi-mcp/dist/index.js"
-claude mcp list
-```
-
-### 3-B. Codex
-
-`~/.codex/config.toml` に追記する（既存の `[mcp_servers.*]` と重複させない）:
-
-```toml
-[mcp_servers.arxiv-mcp]
-command = "uvx"
-args = ["arxiv-mcp-server"]
-
-[mcp_servers.openalex-mcp]
-command = "npx"
-args = ["-y", "@cyanheads/openalex-mcp-server"]
-env = { OPENALEX_MAILTO = "<京大メール>" }
-
-[mcp_servers.crossref-mcp]
-command = "npx"
-args = ["-y", "@botanicastudios/crossref-mcp"]
-
-[mcp_servers.doi-mcp]
-command = "node"
-args = ["<HOME>/.paper-tools/doi-mcp/dist/index.js"]   # <HOME> を実際のパスに置き換える
-```
-
-### 3-C. Antigravity
-
-`~/.gemini/config/mcp_config.json`（無ければ作る）の `mcpServers` に追記する:
-
-```json
-{
-  "mcpServers": {
-    "arxiv-mcp": { "command": "uvx", "args": ["arxiv-mcp-server"] },
-    "openalex-mcp": { "command": "npx", "args": ["-y", "@cyanheads/openalex-mcp-server"], "env": { "OPENALEX_MAILTO": "<京大メール>" } },
-    "crossref-mcp": { "command": "npx", "args": ["-y", "@botanicastudios/crossref-mcp"] },
-    "doi-mcp": { "command": "node", "args": ["<HOME>/.paper-tools/doi-mcp/dist/index.js"] }
-  }
-}
-```
-
-Antigravity はツールの記述をキャッシュする（`~/.gemini/antigravity-cli/mcp/<name>/`）。追加直後に一覧へ出なくても、設定を先に疑わないこと。
-
----
-
-## 4. 疎通確認（必須）
-
-各 MCP のツールを1回ずつ呼び、応答を確かめる:
-
-- `crossref-mcp` の `getWorkByDOI("10.1103/PhysRevX.13.041043")` → title が "Enhanced Associative Memory..." で始まる
-- `arxiv-mcp` の `search_papers` が応答する
-- `openalex-mcp` の `openalex_search_entities` が応答する
-- `doi-mcp` の `verifyCitation` が応答する
-
-スクリプトの確認（Zotero は不要）。`<skill-root>` は手順1で入れた `paper-research` のディレクトリ:
-
-```bash
+S=<skill-root>/scripts/paper_lookup.py
+python3 $S crossref doi 10.1103/PhysRevX.13.041043
+# title が "Enhanced Associative Memory" で始まる
+python3 $S arxiv search "attention" --max-results 1
+# results が1件返る
+python3 $S openalex search "attention" --max-results 1
+# results が1件返る（失敗したら OPENALEX_API_KEY を確かめる）
+python3 $S verify --doi 10.1371/journal.pone.0000308 --author Piwowar --year 2007
+# "verdict": "verified"
 python3 <skill-root>/scripts/resolve_oa_pdf.py --doi 10.1038/s41586-021-03819-2 --email "<京大メール>"
 # is_oa: true と pdf_url が返れば OK
 python3 <skill-root>/scripts/pmc_oa.py --doi 10.1371/journal.pone.0000308
@@ -157,9 +92,9 @@ python3 <skill-root>/scripts/pmc_oa.py --doi 10.1371/journal.pone.0000308
 
 ---
 
-## 5. 完了条件
+## 4. 完了条件
 
 - エージェントのスキル一覧に `paper-research` が出る。
-- 4つの MCP が登録され、疎通確認が通る。
+- `paper_lookup.py` の4つの確認（Crossref、arXiv、OpenAlex、verify）が通る。
 - `resolve_oa_pdf.py` と `pmc_oa.py` が PDF の URL を返す。
 - 残りは `MANUAL_STEPS.md`（Chrome 拡張、Zotero、EZproxy ログイン）を人が行う。

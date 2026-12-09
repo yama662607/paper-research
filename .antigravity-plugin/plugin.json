@@ -1,8 +1,8 @@
 {
   "name": "paper-research",
   "displayName": "Paper Research",
-  "version": "1.0.1",
-  "description": "Find, verify, screen, and save academic papers. Verifies DOIs against Crossref and doi-mcp, and saves confirmed papers with PDFs to Zotero through Kyoto University's EZproxy.",
+  "version": "1.1.0",
+  "description": "Find, verify, screen, and save academic papers. Verifies DOIs against Crossref, the DOI resolver and OpenAlex with a bundled script (no MCP server needed), and saves confirmed papers with PDFs to Zotero through Kyoto University's EZproxy.",
   "suggestedPrompts": [
     "Find recent papers on efficient attention and verify their DOIs",
     "Save this DOI to Zotero"

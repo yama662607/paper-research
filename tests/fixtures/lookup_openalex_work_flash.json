@@ -1,0 +1,768 @@
+{
+ "meta": {
+  "count": 1
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W7133227460",
+   "doi": "https://doi.org/10.52202/068431-1189",
+   "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+   "publication_year": 2022,
+   "publication_date": "2022-01-01",
+   "cited_by_count": 6713,
+   "open_access": {
+    "is_oa": true,
+    "oa_status": "diamond",
+    "oa_url": "https://doi.org/10.52202/068431-1189",
+    "any_repository_has_fulltext": true
+   },
+   "authorships": [
+    {
+     "author_position": "first",
+     "author": {
+      "id": "https://openalex.org/A5091734792",
+      "display_name": "Tri Dao",
+      "type": null,
+      "orcid": null,
+      "observed_orcids": []
+     },
+     "acted_on_behalf_of": [],
+     "institutions": [],
+     "countries": [],
+     "is_corresponding": false,
+     "contributor_roles": [],
+     "raw_author_name": "Tri Dao",
+     "raw_affiliation_strings": [],
+     "raw_orcid": null,
+     "affiliations": []
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5032865467",
+      "display_name": "Daniel Y. Fu",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-2500-2577",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-2500-2577"
+      ]
+     },
+     "acted_on_behalf_of": [],
+     "institutions": [],
+     "countries": [],
+     "is_corresponding": false,
+     "contributor_roles": [],
+     "raw_author_name": "Dan Fu",
+     "raw_affiliation_strings": [],
+     "raw_orcid": null,
+     "affiliations": []
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5091179481",
+      "display_name": "Stefano Ermon",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0003-0039-2887",
+      "observed_orcids": [
+       "https://orcid.org/0000-0003-0039-2887"
+      ]
+     },
+     "acted_on_behalf_of": [],
+     "institutions": [],
+     "countries": [],
+     "is_corresponding": false,
+     "contributor_roles": [],
+     "raw_author_name": "Stefano Ermon",
+     "raw_affiliation_strings": [],
+     "raw_orcid": null,
+     "affiliations": []
+    },
+    {
+     "author_position": "middle",
+     "author": {
+      "id": "https://openalex.org/A5001041485",
+      "display_name": "Atri Rudra",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0003-4136-4719",
+      "observed_orcids": [
+       "https://orcid.org/0000-0003-4136-4719"
+      ]
+     },
+     "acted_on_behalf_of": [],
+     "institutions": [],
+     "countries": [],
+     "is_corresponding": false,
+     "contributor_roles": [],
+     "raw_author_name": "Atri Rudra",
+     "raw_affiliation_strings": [],
+     "raw_orcid": null,
+     "affiliations": []
+    },
+    {
+     "author_position": "last",
+     "author": {
+      "id": "https://openalex.org/A5103852640",
+      "display_name": "Christopher Ré",
+      "type": null,
+      "orcid": "https://orcid.org/0000-0002-4109-0108",
+      "observed_orcids": [
+       "https://orcid.org/0000-0002-4109-0108"
+      ]
+     },
+     "acted_on_behalf_of": [],
+     "institutions": [],
+     "countries": [],
+     "is_corresponding": false,
+     "contributor_roles": [],
+     "raw_author_name": "Christopher Ré",
+     "raw_affiliation_strings": [],
+     "raw_orcid": null,
+     "affiliations": []
+    }
+   ],
+   "primary_location": {
+    "id": "doi:10.52202/068431-1189",
+    "doi": "https://doi.org/10.52202/068431-1189",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.52202/068431-1189",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S4363606243",
+     "display_name": "neural information processing systems",
+     "issn_l": "1049-5258",
+     "issn": [
+      "1049-5258"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "norway-2"
+     ],
+     "host_organization": "https://openalex.org/P4404678063",
+     "host_organization_name": "Neural Information Processing Systems Foundation",
+     "host_organization_lineage": [
+      "https://openalex.org/P4404678063"
+     ],
+     "host_organization_lineage_names": [
+      "Neural Information Processing Systems Foundation"
+     ],
+     "type": "conference"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Advances in Neural Information Processing Systems 35",
+    "raw_type": "proceedings-article"
+   },
+   "best_oa_location": {
+    "id": "doi:10.52202/068431-1189",
+    "doi": "https://doi.org/10.52202/068431-1189",
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.52202/068431-1189",
+    "pdf_url": null,
+    "source": {
+     "id": "https://openalex.org/S4363606243",
+     "display_name": "neural information processing systems",
+     "issn_l": "1049-5258",
+     "issn": [
+      "1049-5258"
+     ],
+     "is_oa": true,
+     "is_in_doaj": false,
+     "is_core": true,
+     "is_suspected_hijacked": false,
+     "listed_in": [
+      "cwts-core",
+      "norway-2"
+     ],
+     "host_organization": "https://openalex.org/P4404678063",
+     "host_organization_name": "Neural Information Processing Systems Foundation",
+     "host_organization_lineage": [
+      "https://openalex.org/P4404678063"
+     ],
+     "host_organization_lineage_names": [
+      "Neural Information Processing Systems Foundation"
+     ],
+     "type": "conference"
+    },
+    "license": null,
+    "license_id": null,
+    "version": "publishedVersion",
+    "is_accepted": true,
+    "is_published": true,
+    "raw_source_name": "Advances in Neural Information Processing Systems 35",
+    "raw_type": "proceedings-article"
+   },
+   "type": "conference-paper",
+   "is_retracted": false,
+   "abstract_inverted_index": {
+    "Transformers": [
+     0,
+     146,
+     216
+    ],
+    "are": [
+     1,
+     16
+    ],
+    "slow": [
+     2
+    ],
+    "and": [
+     3,
+     11,
+     62,
+     93,
+     114,
+     175,
+     185,
+     202,
+     210,
+     230
+    ],
+    "memory-hungry": [
+     4
+    ],
+    "on": [
+     5,
+     155,
+     170,
+     178,
+     200,
+     207,
+     221
+    ],
+    "long": [
+     6
+    ],
+    "sequences,": [
+     7
+    ],
+    "since": [
+     8
+    ],
+    "the": [
+     9,
+     37,
+     82,
+     99,
+     162,
+     214,
+     222
+    ],
+    "time": [
+     10
+    ],
+    "memory": [
+     12,
+     85,
+     91
+    ],
+    "complexity": [
+     13,
+     101
+    ],
+    "of": [
+     14,
+     66,
+     84,
+     102,
+     120,
+     205
+    ],
+    "self-attention": [
+     15
+    ],
+    "quadratic": [
+     17
+    ],
+    "in": [
+     18,
+     191
+    ],
+    "sequence": [
+     19
+    ],
+    "length.": [
+     20
+    ],
+    "Approximate": [
+     21
+    ],
+    "attention": [
+     22,
+     55,
+     75,
+     133,
+     142
+    ],
+    "methods": [
+     23
+    ],
+    "have": [
+     24
+    ],
+    "attempted": [
+     25
+    ],
+    "to": [
+     26,
+     35,
+     80,
+     127,
+     161,
+     217
+    ],
+    "address": [
+     27
+    ],
+    "this": [
+     28
+    ],
+    "problem": [
+     29
+    ],
+    "by": [
+     30
+    ],
+    "trading": [
+     31
+    ],
+    "off": [
+     32
+    ],
+    "model": [
+     33
+    ],
+    "quality": [
+     34,
+     195
+    ],
+    "reduce": [
+     36,
+     81
+    ],
+    "compute": [
+     38
+    ],
+    "complexity,": [
+     39
+    ],
+    "but": [
+     40
+    ],
+    "often": [
+     41
+    ],
+    "do": [
+     42
+    ],
+    "not": [
+     43
+    ],
+    "achieve": [
+     44,
+     218
+    ],
+    "wall-clock": [
+     45,
+     153
+    ],
+    "speedup.": [
+     46
+    ],
+    "We": [
+     47,
+     69,
+     97,
+     123
+    ],
+    "argue": [
+     48
+    ],
+    "that": [
+     49,
+     77,
+     105,
+     135
+    ],
+    "a": [
+     50,
+     118
+    ],
+    "missing": [
+     51
+    ],
+    "principle": [
+     52
+    ],
+    "is": [
+     53,
+     115,
+     136
+    ],
+    "making": [
+     54
+    ],
+    "algorithms": [
+     56
+    ],
+    "IO-aware": [
+     57,
+     73
+    ],
+    "--": [
+     58
+    ],
+    "accounting": [
+     59
+    ],
+    "for": [
+     60,
+     117
+    ],
+    "reads": [
+     61
+    ],
+    "writes": [
+     63
+    ],
+    "between": [
+     64,
+     87
+    ],
+    "levels": [
+     65
+    ],
+    "GPU": [
+     67,
+     88,
+     94
+    ],
+    "memory.": [
+     68
+    ],
+    "propose": [
+     70
+    ],
+    "FlashAttention,": [
+     71,
+     103
+    ],
+    "an": [
+     72,
+     131
+    ],
+    "exact": [
+     74
+    ],
+    "algorithm": [
+     76,
+     134
+    ],
+    "uses": [
+     78
+    ],
+    "tiling": [
+     79
+    ],
+    "number": [
+     83
+    ],
+    "reads/writes": [
+     86
+    ],
+    "high": [
+     89
+    ],
+    "bandwidth": [
+     90
+    ],
+    "(HBM)": [
+     92
+    ],
+    "on-chip": [
+     95
+    ],
+    "SRAM.": [
+     96
+    ],
+    "analyze": [
+     98
+    ],
+    "IO": [
+     100
+    ],
+    "showing": [
+     104
+    ],
+    "it": [
+     106
+    ],
+    "requires": [
+     107
+    ],
+    "fewer": [
+     108
+    ],
+    "HBM": [
+     109
+    ],
+    "accesses": [
+     110
+    ],
+    "than": [
+     111,
+     138,
+     148
+    ],
+    "standard": [
+     112
+    ],
+    "attention,": [
+     113,
+     129
+    ],
+    "optimal": [
+     116
+    ],
+    "range": [
+     119
+    ],
+    "SRAM": [
+     121
+    ],
+    "sizes.": [
+     122
+    ],
+    "also": [
+     124
+    ],
+    "extend": [
+     125
+    ],
+    "FlashAttention": [
+     126,
+     144,
+     184,
+     187
+    ],
+    "block-sparse": [
+     128,
+     186
+    ],
+    "yielding": [
+     130,
+     193
+    ],
+    "approximate": [
+     132,
+     141
+    ],
+    "faster": [
+     137,
+     147
+    ],
+    "any": [
+     139
+    ],
+    "existing": [
+     140,
+     149
+    ],
+    "method.": [
+     143
+    ],
+    "trains": [
+     145
+    ],
+    "baselines:": [
+     150
+    ],
+    "15%": [
+     151
+    ],
+    "end-to-end": [
+     152
+    ],
+    "speedup": [
+     154,
+     169,
+     177
+    ],
+    "BERT-large": [
+     156
+    ],
+    "(seq.": [
+     157,
+     172,
+     181,
+     225,
+     232
+    ],
+    "length": [
+     158,
+     173,
+     182,
+     226,
+     233
+    ],
+    "512)": [
+     159
+    ],
+    "compared": [
+     160
+    ],
+    "MLPerf": [
+     163
+    ],
+    "1.1": [
+     164
+    ],
+    "training": [
+     165
+    ],
+    "speed": [
+     166
+    ],
+    "record,": [
+     167
+    ],
+    "3$\\times$": [
+     168
+    ],
+    "GPT-2": [
+     171,
+     201
+    ],
+    "1K),": [
+     174
+    ],
+    "2.4$\\times$": [
+     176
+    ],
+    "long-range": [
+     179
+    ],
+    "arena": [
+     180
+    ],
+    "1K-4K).": [
+     183
+    ],
+    "enable": [
+     188
+    ],
+    "longer": [
+     189
+    ],
+    "context": [
+     190
+    ],
+    "Transformers,": [
+     192
+    ],
+    "higher": [
+     194
+    ],
+    "models": [
+     196
+    ],
+    "(0.7": [
+     197
+    ],
+    "better": [
+     198
+    ],
+    "perplexity": [
+     199
+    ],
+    "6.4": [
+     203
+    ],
+    "points": [
+     204
+    ],
+    "lift": [
+     206
+    ],
+    "long-document": [
+     208
+    ],
+    "classification)": [
+     209
+    ],
+    "entirely": [
+     211
+    ],
+    "new": [
+     212
+    ],
+    "capabilities:": [
+     213
+    ],
+    "first": [
+     215
+    ],
+    "better-than-chance": [
+     219
+    ],
+    "performance": [
+     220
+    ],
+    "Path-X": [
+     223
+    ],
+    "challenge": [
+     224
+    ],
+    "16K,": [
+     227
+    ],
+    "61.4%": [
+     228
+    ],
+    "accuracy)": [
+     229
+    ],
+    "Path-256": [
+     231
+    ],
+    "64K,": [
+     234
+    ],
+    "63.1%": [
+     235
+    ],
+    "accuracy).": [
+     236
+    ]
+   },
+   "ids": {
+    "openalex": "https://openalex.org/W7133227460",
+    "doi": "https://doi.org/10.52202/068431-1189",
+    "arxiv": "https://arxiv.org/abs/2205.14135"
+   },
+   "related_works": [
+    "https://openalex.org/W7214807391",
+    "https://openalex.org/W7214747135",
+    "https://openalex.org/W7215098400",
+    "https://openalex.org/W7167617816",
+    "https://openalex.org/W7214023957",
+    "https://openalex.org/W4384648639",
+    "https://openalex.org/W7168427992",
+    "https://openalex.org/W7156175678",
+    "https://openalex.org/W4417300299",
+    "https://openalex.org/W4416021351"
+   ],
+   "referenced_works_count": 75
+  }
+ ],
+ "group_by": []
+}

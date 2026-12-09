@@ -1,0 +1,256 @@
+{
+ "status": "ok",
+ "message-type": "work",
+ "message-version": "1.0.0",
+ "message": {
+  "indexed": {
+   "date-parts": [
+    [
+     2026,
+     12,
+     8
+    ]
+   ],
+   "date-time": "2026-12-08T12:04:15Z",
+   "timestamp": 1796731455334,
+   "version": "4.11.3"
+  },
+  "reference-count": 37,
+  "publisher": "Public Library of Science (PLoS)",
+  "issue": "3",
+  "license": [
+   {
+    "start": {
+     "date-parts": [
+      [
+       2007,
+       3,
+       21
+      ]
+     ],
+     "date-time": "2007-03-21T00:00:00Z",
+     "timestamp": 1174435200000
+    },
+    "content-version": "unspecified",
+    "delay-in-days": 0,
+    "URL": "http://creativecommons.org/licenses/by/4.0/"
+   }
+  ],
+  "content-domain": {
+   "domain": [
+    "www.plosone.org"
+   ],
+   "crossmark-restriction": false
+  },
+  "short-container-title": [
+   "PLoS ONE"
+  ],
+  "DOI": "10.1371/journal.pone.0000308",
+  "type": "journal-article",
+  "created": {
+   "date-parts": [
+    [
+     2007,
+     3,
+     20
+    ]
+   ],
+   "date-time": "2007-03-20T20:42:48Z",
+   "timestamp": 1174423368000
+  },
+  "page": "e308",
+  "update-policy": "https://doi.org/10.1371/journal.pone.corrections_policy",
+  "source": "Crossref",
+  "is-referenced-by-count": 596,
+  "title": [
+   "Sharing Detailed Research Data Is Associated with Increased Citation Rate"
+  ],
+  "prefix": "10.1371",
+  "volume": "2",
+  "author": [
+   {
+    "given": "Heather A.",
+    "family": "Piwowar",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Roger S.",
+    "family": "Day",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   },
+   {
+    "given": "Douglas B.",
+    "family": "Fridsma",
+    "sequence": "additional",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "author"
+     }
+    ]
+   }
+  ],
+  "member": "340",
+  "published-online": {
+   "date-parts": [
+    [
+     2007,
+     3,
+     21
+    ]
+   ]
+  },
+  "container-title": [
+   "PLoS ONE"
+  ],
+  "original-title": [],
+  "language": "en",
+  "link": [
+   {
+    "URL": "http://dx.plos.org/10.1371/journal.pone.0000308",
+    "content-type": "unspecified",
+    "content-version": "vor",
+    "intended-application": "similarity-checking"
+   }
+  ],
+  "deposited": {
+   "date-parts": [
+    [
+     2018,
+     10,
+     23
+    ]
+   ],
+   "date-time": "2018-10-23T15:12:37Z",
+   "timestamp": 1540307557000
+  },
+  "score": 1,
+  "resource": {
+   "primary": {
+    "URL": "https://dx.plos.org/10.1371/journal.pone.0000308"
+   }
+  },
+  "subtitle": [],
+  "editor": [
+   {
+    "given": "John",
+    "family": "Ioannidis",
+    "sequence": "first",
+    "affiliation": [],
+    "role": [
+     {
+      "vocabulary": "crossref",
+      "role": "editor"
+     }
+    ]
+   }
+  ],
+  "short-title": [],
+  "issued": {
+   "date-parts": [
+    [
+     2007,
+     3,
+     21
+    ]
+   ]
+  },
+  "references-count": 37,
+  "journal-issue": {
+   "issue": "3",
+   "published-online": {
+    "date-parts": [
+     [
+      2007,
+      3,
+      21
+     ]
+    ]
+   }
+  },
+  "URL": "https://doi.org/10.1371/journal.pone.0000308",
+  "relation": {
+   "has-part": [
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.g001",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.g002",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.t001",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.t002",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.t003",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.s001",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.s002",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.s003",
+     "asserted-by": "subject"
+    },
+    {
+     "id-type": "doi",
+     "id": "https://doi.org/10.1371/journal.pone.0000308.s004",
+     "asserted-by": "subject"
+    }
+   ]
+  },
+  "ISSN": [
+   "1932-6203"
+  ],
+  "issn-type": [
+   {
+    "value": "1932-6203",
+    "type": "electronic"
+   }
+  ],
+  "subject": [],
+  "published": {
+   "date-parts": [
+    [
+     2007,
+     3,
+     21
+    ]
+   ]
+  }
+ }
+}
