@@ -34,24 +34,24 @@ grok plugin install https://github.com/yama662607/paper-research --trust
 acm skill install https://github.com/yama662607/paper-research/tree/main/skills/paper-research
 ```
 
-スキルのほかに、MCP の登録と人の手での準備（Chrome 拡張、Zotero、EZproxy ログイン）が要ります。
+探索と検証は、スキルに同梱したスクリプトで動くので、MCP の登録は要りません。ほかに、OpenAlex の API キー（推奨）と、人の手での準備（Chrome 拡張、Zotero、EZproxy ログイン）が要ります。
 
-1. [docs/SETUP_FOR_AGENT.md](docs/SETUP_FOR_AGENT.md) を自分のエージェントに渡し、「読んで実行して」と頼む。MCP の登録と疎通確認まで自動で進みます。
+1. [docs/SETUP_FOR_AGENT.md](docs/SETUP_FOR_AGENT.md) を自分のエージェントに渡し、「読んで実行して」と頼む。疎通確認まで自動で進みます。
 2. [docs/MANUAL_STEPS.md](docs/MANUAL_STEPS.md) の人手の作業を済ませる（10〜15分）。
 
 ## 使うもの
 
 | 段階 | ツール | 役割 |
 |---|---|---|
-| 探索 | `arxiv-mcp` | arXiv 中心の分野、版、PDF の直リンク |
-| 探索 | `openalex-mcp` | 一般的な探索、引用関係、OA 状態 |
+| 探索 | `scripts/paper_lookup.py arxiv` | arXiv 中心の分野、版、PDF の直リンク |
+| 探索 | `scripts/paper_lookup.py openalex` | 一般的な探索、引用関係、著者・機関、OA 状態 |
 | 探索 | `scripts/pmc_oa.py` | 生物医学の論文の PMC 収録、ライセンス、撤回フラグ、PDF |
-| 検証 | `crossref-mcp` / `doi-mcp` | DOI から正式な書誌を確かめる |
+| 検証 | `scripts/paper_lookup.py crossref` / `verify` | DOI から正式な書誌を確かめ、DOI・タイトル・著者・年を複数の DB と照合する |
 | 保存 | `scripts/resolve_oa_pdf.py` | Unpaywall で OA の PDF を探す |
 | 保存 | `playwright-extension` MCP | EZproxy にログインしたブラウザで有料の PDF を取る |
 | 保存 | `scripts/save_to_zotero.py` | Zotero Connector で登録し、PDF を添付する |
 
-MCP の定義は [mcp/](mcp/) にあります。Semantic Scholar の MCP は接続できないため使っていません（[検証記録](docs/verification.md)）。
+探索と検証の道具は、以前は4つの MCP（arxiv / openalex / crossref / doi）でした。1.1.0 から `scripts/paper_lookup.py` に置き換え、スキルに同梱しています（[変更履歴](CHANGELOG.md)、[検証記録](docs/verification.md)）。保存の手順だけは、ログイン済みのブラウザを使うので、`playwright-extension` MCP が要ります。
 
 ## 品質の決まり
 

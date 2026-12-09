@@ -1,5 +1,45 @@
 # 検証記録
 
+## 探索〜検証の同梱スクリプト化（1.1.0）
+
+Date: 2026-12-09
+Script: `skills/paper-research/scripts/paper_lookup.py`
+
+4つの MCP を同梱スクリプトに置き換えた。公開 API を実際に呼んで、確かめた。
+
+### 確認したこと
+
+| コマンド | 結果 |
+|---|---|
+| `arxiv search "flash attention"` / `arxiv get <URL>` | Atom の結果を候補オブジェクトに変換できた。存在しない ID は終了コード 3 |
+| `openalex search / get / cites / related / entity` | 引用数、OA の状態、関連論文、機関の検索が通った |
+| `crossref doi` / `crossref search` | DOI の書誌と、タイトル + 著者 + 年の検索が通った |
+| `verify --doi`（正しい主張） | `verified` |
+| `verify --doi`（著者や年が違う） | `mismatch`。年が1だけずれたときは `needs-human-check` |
+| `verify --doi`（存在しない DOI） | `unresolved`（終了コード 3） |
+| `verify --doi 10.48550/arXiv.2205.14135` | DataCite の DOI も解決できた。Crossref は引かない |
+| `verify --title`（同題の別 DOI がある） | `needs-human-check`。1件に絞れる題名だけが `verified` |
+
+固定データによる単体テストは62件（既存分を含む）が通る。テストが形だけで通っていないことを、スクリプトに不具合を入れて6通りで確かめた（5通りで落ち、残り1通りはテストを強化して落ちるようにした）。
+
+### 実機で分かったこと
+
+- **OpenAlex は、キーなしだと同じ IP アドレスの全員で1日 $0.10 を分け合う。** 検索1回は $0.001。無料のキーで、自分専用の予算になる。
+- **OpenAlex は、プレプリントと掲載版を1つの記録に統合する。** `10.48550/arXiv.2205.14135` で引くと、返る DOI は掲載版の `10.52202/068431-1189`。`verify` と `openalex get` はこれを注記する。
+- **Crossref のタイトル検索は、同じ題名・著者・年で別の DOI を返す。** 例: 「Sharing Detailed Research Data…」には、PLOS ONE の版のほかに、Nature Precedings のプレプリント2件がある。タイトルだけで DOI を決めてはいけない。
+- OpenAlex の全文検索（既定）は緩く、語を引用符で囲まないと関係の薄い論文が混ざる。`--in title-abstract` と引用符を使う。
+
+### 元の MCP との違い
+
+- `doi-mcp` が引いていた PubMed は、`verify` の対象に入っていない。
+- 次のものは、未確認: Windows と Linux での実行（CI で確かめる）、各エージェント（Antigravity / Grok / Codex）の中からの実行、OpenAlex の予算切れ時の挙動（エラー文は単体テストで確認、実際に使い切ってはいない）。
+
+---
+
+# 以前の検証記録（MCP 版）
+
+以下は、MCP を使っていた時点の記録。道具は上のスクリプトに置き換わったが、ワークフローの考え方は同じ。
+
 統合前の2つのスキルで、実際の環境に対して確かめた記録です。統合版でもスクリプトと手順は同じです。
 
 ## 探索〜検証（旧 paper-research-workflow）

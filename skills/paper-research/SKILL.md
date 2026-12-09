@@ -1,8 +1,8 @@
 ---
 name: paper-research
-description: Find, verify, screen, and save academic papers. Discovers candidates with arXiv, OpenAlex, and PMC, verifies DOI and bibliographic metadata against Crossref and doi-mcp so that no hallucinated citation survives, ranks the candidates, and saves a confirmed paper with its PDF to Zotero, going through Kyoto University's EZproxy when the paper is paywalled. Use when the user asks to search for papers, run a literature review, check whether a citation or DOI is real, find an open-access or PMC PDF, or save, download, or import a paper into Zotero (論文検索, 文献調査, 先行研究, DOI 確認, Zotero に保存).
+description: Find, verify, screen, and save academic papers. Discovers candidates with arXiv, OpenAlex, and PMC, verifies DOI and bibliographic metadata against Crossref, the DOI resolver and OpenAlex so that no hallucinated citation survives, ranks the candidates, and saves a confirmed paper with its PDF to Zotero, going through Kyoto University's EZproxy when the paper is paywalled. Use when the user asks to search for papers, run a literature review, check whether a citation or DOI is real, find an open-access or PMC PDF, or save, download, or import a paper into Zotero (論文検索, 文献調査, 先行研究, DOI 確認, Zotero に保存).
 license: MIT
-compatibility: "Needs Python 3 and network access. Discovery and verification use the arxiv-mcp, openalex-mcp, crossref-mcp and doi-mcp MCP servers (see docs/SETUP_FOR_AGENT.md in the repository). Saving needs Zotero Desktop, the playwright-extension MCP with a logged-in browser, and a Kyoto University EZproxy account."
+compatibility: "Needs Python 3 and network access. Discovery and verification run through the bundled scripts/paper_lookup.py (arXiv, OpenAlex and Crossref public APIs): no MCP server and no registration. A free OpenAlex API key is recommended (see references/discovery.md). Saving needs Zotero Desktop, the playwright-extension MCP with a logged-in browser, and a Kyoto University EZproxy account."
 ---
 
 # Paper Research
@@ -18,15 +18,25 @@ confirmed stays empty and the paper is marked `[未確認]`.
 
 | Stage | Tool | Use it for |
 |---|---|---|
-| Discover | `arxiv-mcp` | arXiv-first fields (CS, physics, math, statistics), versions, direct PDF links |
-| Discover | `openalex-mcp` | General discovery, citation context, related papers, OA status |
+| Discover | `scripts/paper_lookup.py arxiv` | arXiv-first fields (CS, physics, math, statistics), versions, direct PDF links |
+| Discover | `scripts/paper_lookup.py openalex` | General discovery, citation context (`cites`, `related`), authors and institutions, OA status |
 | Discover | `scripts/pmc_oa.py` | Biomedical papers: PMCID, license, retraction flag, PMC PDF |
 | Discover | the agent's own web search | Broad or ambiguous topics, publisher and lab pages |
-| Verify | `crossref-mcp` | Canonical DOI, title, authors, venue, year |
-| Verify | `doi-mcp` | Cross-database DOI check before citing or saving |
+| Verify | `scripts/paper_lookup.py crossref` | Canonical DOI, title, authors, venue, year |
+| Verify | `scripts/paper_lookup.py verify` | Cross-check a DOI (or title + author + year) against the DOI resolver, Crossref, OpenAlex and arXiv, and get a verdict |
 | Save | `scripts/resolve_oa_pdf.py` | Open-access PDF via Unpaywall (try this first) |
 | Save | `playwright-extension` MCP | Paywalled PDF through the logged-in Kyoto-U EZproxy browser |
 | Save | `scripts/save_to_zotero.py` | Register the item and attach the PDF via the Zotero Connector |
+
+`python3 <skill-root>/scripts/paper_lookup.py --help` lists the commands. Every
+command prints JSON; exit `0` is success, `3` is "not found", `4` is "found but
+needs a human check" (`verify` only), `1` is a failure (a source was down, or the
+input was empty or not a DOI), `2` is a malformed command line.
+Lists of papers are brief by default (title, year, three authors, DOI, citations,
+the first 300 characters of the abstract); `--full` prints complete records.
+`--max-results` is capped at 25: narrow the query instead of asking for more.
+`--email`, `--timeout`, `--deadline` and `--full` may go before or after the
+subcommand.
 
 If a tool is not available, say which one and continue with the rest. Do not
 substitute guesses for the missing source.

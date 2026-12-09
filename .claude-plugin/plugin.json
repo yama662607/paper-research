@@ -1,6 +1,6 @@
 {
   "name": "paper-research",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "論文の探索・DOI 検証・選別と、京大 EZproxy 経由での Zotero 保存を一つにまとめたスキル",
   "skills": "./skills/",
   "author": {
